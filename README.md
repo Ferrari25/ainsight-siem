@@ -3,7 +3,7 @@
 
 > Sistema de Detección y Análisis Asistido por Inteligencia Artificial para Ataques de Reconocimiento de Red y Fuerza Bruta SSH, construido sobre Elastic SIEM con una capa propietaria de Agentes de IA.
 
-**Proyecto Final — Analista de Sistemas de Información · 2025**
+**Proyecto Final — Analista de Sistemas de Información · 2026**
 
 ---
 
