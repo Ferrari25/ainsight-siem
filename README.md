@@ -19,8 +19,6 @@
 - [Agentes de IA](#-agentes-de-ia)
 - [Dashboard de Supervisión](#-dashboard-de-supervisión)
 - [Marco Legal](#-marco-legal)
-- [Hoja de Ruta](#-hoja-de-ruta)
-- [Equipo](#-equipo)
 
 ---
 
