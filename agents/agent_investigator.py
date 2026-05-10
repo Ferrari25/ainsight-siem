@@ -1,6 +1,7 @@
 import requests
 import json
 import redis
+import re
 import logging
 import os
 import requests
@@ -34,23 +35,26 @@ def analyze_with_llm(event, prompt_template):
     try:
         resp = requests.post(
             f"{OLLAMA_HOST}/api/generate",
-            json={
-                "model": OLLAMA_MODEL,
-                "prompt": full_prompt,
-                "stream": False
-            },
+            json={"model": OLLAMA_MODEL, "prompt": full_prompt, "stream": False},
             timeout=120
         )
         resp.raise_for_status()
         raw = resp.json()["response"]
         log.info(f"Respuesta LLM recibida ({len(raw)} chars)")
 
-        start = raw.find("{")
-        end = raw.rfind("}") + 1
-        if start == -1 or end == 0:
-            raise ValueError("No se encontró JSON en la respuesta")
+        # Busca todos los bloques JSON y prueba cada uno
+        candidatos = re.findall(r'\{[^{}]*\}', raw, re.DOTALL)
+        for candidato in reversed(candidatos):
+            try:
+                parsed = json.loads(candidato)
+                if "ip" in parsed and "severity" in parsed:
+                    log.info(f"JSON válido encontrado")
+                    return parsed
+            except Exception:
+                continue
 
-        return json.loads(raw[start:end])
+        raise ValueError("No se encontró JSON válido en la respuesta")
+
     except Exception as e:
         log.error(f"Error llamando al LLM: {e}")
         return None
@@ -82,6 +86,7 @@ def main():
         report = analyze_with_llm(event, prompt)
 
         if report:
+            report["severity"] = event.get("severity", report["severity"])  # respetar severidad original
             log.info(f"[REPORTE] {json.dumps(report, ensure_ascii=False)}")
             save_report(report)
         else:
