@@ -349,25 +349,6 @@ Este proyecto fue diseñado respetando el marco legal argentino vigente:
 
 ---
 
-## 🗓️ Hoja de Ruta
-
-| Fase | Período | Estado | Entregables |
-|---|---|---|---|
-| **Diagnóstico** | Junio 2025 | ✅ Completado | Relevamiento, análisis de riesgos, marco legal |
-| **Planificación** | Julio 2025 | 🔄 En curso | Arquitectura, diseño de agentes, VAN/TIR |
-| **Ejecución** | Ago–Oct 2025 | ⏳ Pendiente | Lab ELK + Suricata, Agente 1, Agente 2, Dashboard |
-| **Evaluación** | Noviembre 2025 | ⏳ Pendiente | 3 casos de prueba, métricas, presentación final |
-
----
-
-## 👥 Equipo - A corregir ##
-
-| Integrante | Rol |
-|---|---|
-| [Nombre] | Infraestructura Docker + Pipeline ELK |
-| [Nombre] | Agentes de IA (Python + LLM) |
-| [Nombre] | Dashboard supervisor + Documentación |
-
 **Institución**: Universidad Tecnológica Nacional R.Delta
 **Carrera**: Analista de Sistemas de Información
 **Año**: 2026
