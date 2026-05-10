@@ -4,9 +4,7 @@ bashcat > docs/agentes.md << 'EOF'
 ## Visión General
 
 El sistema tiene 2 agentes Python que corren de forma independiente y se comunican a través de Redis.
-Elasticsearch → [Agente 1: Detector] → Redis → [Agente 2: Investigador] → reports/
-↓
-Dashboard
+Elasticsearch → [Agente 1: Detector] → Redis → [Agente 2: Investigador] → reports/ → Dashboard
 
 ---
 
@@ -66,11 +64,11 @@ python agent_detector.py
 ```
 
 ### Salida esperada en consola/log
-[INFO] Agente Detector iniciado. Monitoreando cada 30 segundos...
-[INFO] PID del proceso: 12345
-[INFO] Consultando Elasticsearch...
-[INFO] POST http://localhost:9200/syslog-auth-*/_search [status:200]
-[INFO] [ALERTA PUBLICADA] ssh_bruteforce | IP: 192.168.1.100 | Intentos: 6
+[INFO] Agente Detector iniciado. Monitoreando cada 30 segundos...<br>
+[INFO] PID del proceso: 12345<br>
+[INFO] Consultando Elasticsearch...<br>
+[INFO] POST http://localhost:9200/syslog-auth-*/_search [status:200]<br>
+[INFO] [ALERTA PUBLICADA] ssh_bruteforce | IP: 192.168.1.100 | Intentos: 6<br>
 
 ### Log
 logs/detector.log
