@@ -209,7 +209,7 @@ git --version           # 2.0+
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/[usuario]/ainsight-siem.git
+git clone https://github.com/Ferrari25/ainsight-siem.git
 cd ainsight-siem
 ```
 
