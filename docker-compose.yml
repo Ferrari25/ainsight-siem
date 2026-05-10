@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: ainsight-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false   # sin auth para desarrollo
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g    # 1GB RAM para Elastic
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+      - ./elastic/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+    ports:
+      - "9200:9200"
+    networks:
+      - ainsight-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.13.0
+    container_name: ainsight-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    volumes:
+      - ./elastic/kibana.yml:/usr/share/kibana/config/kibana.yml
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks:
+      - ainsight-net
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.13.0
+    container_name: ainsight-logstash
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline
+      - ./logs:/logs:ro
+    ports:
+      - "5044:5044"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks:
+      - ainsight-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: ainsight-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - ainsight-net
+
+volumes:
+  esdata:
+
+networks:
+  ainsight-net:
+    driver: bridge
