@@ -360,7 +360,7 @@ Este proyecto fue diseñado respetando el marco legal argentino vigente:
 
 ---
 
-## 👥 Equipo
+## 👥 Equipo - A corregir ##
 
 | Integrante | Rol |
 |---|---|
@@ -368,15 +368,15 @@ Este proyecto fue diseñado respetando el marco legal argentino vigente:
 | [Nombre] | Agentes de IA (Python + LLM) |
 | [Nombre] | Dashboard supervisor + Documentación |
 
-**Institución**: [Nombre de la institución]
+**Institución**: Universidad Tecnológica Nacional R.Delta
 **Carrera**: Analista de Sistemas de Información
-**Año**: 2025
+**Año**: 2026
 
 ---
 
 ## 📄 Licencia
 
-Este proyecto es de uso académico. Todos los derechos reservados © 2025.
+Este proyecto es de uso académico. Todos los derechos reservados © 2026.
 
 ---
 
