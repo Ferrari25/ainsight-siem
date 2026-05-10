@@ -1,0 +1,9 @@
+{
+  "ip": "192.168.1.50",
+  "attack_type": "SSH Bruteforce Attack",
+  "severity": "HIGH",
+  "confidence": 0.9,
+  "explanation": "Se ha detectado un intento de fuerza bruta en el protocolo SSH desde la dirección IP 192.168.1.50, lo que puede ser una indicación de un ataque malintencionado.",
+  "recommended_action": "Bloquear la dirección IP 192.168.1.50 y mejorar las configuraciones de autenticación para evitar futuros intentos de fuerza bruta.",
+  "requires_approval": true
+}

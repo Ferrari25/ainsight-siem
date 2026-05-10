@@ -1,0 +1,17 @@
+title: SSH Brute Force Detection
+id: ssh-bruteforce-001
+status: experimental
+description: Detecta multiples intentos fallidos de autenticacion SSH
+logsource:
+  category: authentication
+  product: linux
+detection:
+  threshold:
+    field: src_ip
+    count: 5
+    timewindow: 60
+  keywords:
+    - "Failed password"
+    - "Invalid user"
+index: syslog-auth-*
+severity: high

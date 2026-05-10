@@ -1,0 +1,9 @@
+{
+  "ip": "192.168.1.50",
+  "attack_type": "SSH Bruteforce Attack",
+  "severity": "HIGH",
+  "confidence": 0.9,
+  "explanation": "El sistema detectó un intento de fuerza bruta en la conexión SSH, lo que puede ser una indicación de un posible acceso no autorizado al servidor",
+  "recommended_action": "Bloquear el acceso del IP atacante y aumentar la seguridad en la configuración de autenticación de SSH",
+  "requires_approval": true
+}
