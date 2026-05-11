@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
 
   elasticsearch:
@@ -7,8 +5,8 @@ services:
     container_name: ainsight-elasticsearch
     environment:
       - discovery.type=single-node
-      - xpack.security.enabled=false   # sin auth para desarrollo
-      - ES_JAVA_OPTS=-Xms1g -Xmx1g    # 1GB RAM para Elastic
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
     volumes:
       - esdata:/usr/share/elasticsearch/data
       - ./elastic/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
@@ -58,6 +56,11 @@ services:
       - "6379:6379"
     networks:
       - ainsight-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   ollama:
     image: ollama/ollama
@@ -68,8 +71,75 @@ services:
       - ollama_data:/root/.ollama
     networks:
       - ainsight-net
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 
-  
+  agent-detector:
+    build:
+      context: ./agents
+      dockerfile: Dockerfile.detector
+    container_name: ainsight-agent-detector
+    environment:
+      - ES_HOST=http://elasticsearch:9200
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - POLL_INTERVAL=30
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ainsight-net
+    restart: unless-stopped
+
+  agent-investigator:
+    build:
+      context: ./agents
+      dockerfile: Dockerfile.investigator
+    container_name: ainsight-agent-investigator
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=llama3
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    networks:
+      - ainsight-net
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: ainsight-dashboard
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REPORTS_DIR=/app/reports
+    volumes:
+      - ./reports:/app/reports
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - ainsight-net
+    restart: unless-stopped
 
 volumes:
   esdata:

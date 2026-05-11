@@ -7,7 +7,7 @@ from datetime import datetime
 app = Flask(__name__)
 
 r = redis.Redis(host='localhost', port=6379, decode_responses=True)
-REPORTS_DIR = "../reports"
+REPORTS_DIR = os.getenv("REPORTS_DIR", "../app/reports")
 
 def get_reports():
     reports = []

@@ -1,0 +1,8 @@
+{
+  "type": "portscan",
+  "src_ip": "10.25.10.25",
+  "attempts": 60,
+  "severity": "MEDIUM",
+  "timestamp": "2026-05-11T00:00:00Z",
+  "message": "Escaneo de puertos detectado"
+}
