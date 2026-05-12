@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 REDIS_HOST = "localhost"
 REDIS_PORT = 6379
 OLLAMA_HOST = "http://localhost:11434"
-OLLAMA_MODEL = "phi3"
+OLLAMA_MODEL = "llama3"
 
 r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, decode_responses=True)
 
