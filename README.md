@@ -358,6 +358,7 @@ Este proyecto fue diseñado respetando el marco legal argentino vigente:
 Este proyecto es de uso académico. Todos los derechos reservados © 2026.
 
 ---
+.
 
 <p align="center">
   Construido con Elastic SIEM · Python · Docker · IA Local (Ollama)
